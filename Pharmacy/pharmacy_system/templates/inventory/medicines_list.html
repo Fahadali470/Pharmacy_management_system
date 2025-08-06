@@ -1,0 +1,22 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>Medicines</h2>
+<table class="data-table">
+    <tr>
+        <th>Sr. No.</th>
+        <th>Name</th>
+        <th>Price</th>
+        <th>Action</th>
+    </tr>
+    {% for medicine in medicines %}
+    <tr>
+        <td>{{ forloop.counter }}</td>
+        <td>{{ medicine.name }}</td>
+        <td>{{ medicine.price }}</td>
+        <td>
+            <a href="{% url 'add_to_cart' medicine.id %}" class="button">Add to Cart</a>
+        </td>
+    </tr>
+    {% endfor %}
+</table>
+{% endblock %}

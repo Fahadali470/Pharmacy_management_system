@@ -1,0 +1,12 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>Admin Dashboard</h2>
+<nav class="dashboard-nav">
+    <a href="{% url 'manage_pharmacist' %}">Manage Pharmacists</a>
+    <a href="{% url 'add_pharmacist' %}">Add Pharmacist</a>
+    <a href="{% url 'manage_employee' %}">Manage Employees</a>
+    <a href="{% url 'add_employee' %}">Add Employee</a>
+    <a href="{% url 'manage_medicine' %}">Manage Medicines</a>
+    <a href="{% url 'add_medicine' %}">Add Medicine</a>
+</nav>
+{% endblock %}

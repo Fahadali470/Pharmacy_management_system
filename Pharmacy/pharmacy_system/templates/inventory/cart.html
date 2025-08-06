@@ -1,0 +1,24 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>Your Cart</h2>
+<table class="data-table">
+    <tr>
+        <th>Sr. No.</th>
+        <th>Medicine</th>
+        <th>Quantity</th>
+        <th>Price</th>
+    </tr>
+    {% for item in cart_items %}
+    <tr>
+        <td>{{ forloop.counter }}</td>
+        <td>{{ item.medicine.name }}</td>
+        <td>{{ item.quantity }}</td>
+        <td>{{ item.medicine.price }}</td>
+    </tr>
+    {% endfor %}
+</table>
+<form method="post" action="{% url 'pay' %}">
+    {% csrf_token %}
+    <button type="submit" class="button">Pay</button>
+</form>
+{% endblock %}

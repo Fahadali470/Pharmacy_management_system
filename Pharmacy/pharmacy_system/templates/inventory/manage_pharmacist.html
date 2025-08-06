@@ -1,0 +1,23 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>Manage Pharmacist</h2>
+<table class="data-table">
+    <tr>
+        <th>Sr. No.</th>
+        <th>Name</th>
+        <th>Mobile No</th>
+        <th>Actions</th>
+    </tr>
+    {% for pharmacist in pharmacists %}
+    <tr>
+        <td>{{ forloop.counter }}</td>
+        <td>{{ pharmacist.name }}</td>
+        <td>{{ pharmacist.mobile_no }}</td>
+        <td>
+            <a href="{% url 'edit_pharmacist' pharmacist.id %}">✏️</a>
+            <a href="{% url 'delete_pharmacist' pharmacist.id %}" onclick="return confirm('Are you sure you want to delete this Pharmacist?')">🗑️</a>
+        </td>
+    </tr>
+    {% endfor %}
+</table>
+{% endblock %}

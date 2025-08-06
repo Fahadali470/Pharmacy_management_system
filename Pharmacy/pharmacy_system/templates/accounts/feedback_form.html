@@ -1,0 +1,9 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>Submit Feedback</h2>
+<form method="post" class="auth-form">
+    {% csrf_token %}
+    <textarea name="feedback_text" rows="4" cols="50" placeholder="Enter your feedback here" required></textarea>
+    <button type="submit">Submit</button>
+</form>
+{% endblock %}

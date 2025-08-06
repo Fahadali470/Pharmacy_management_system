@@ -1,0 +1,6 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>Your Feedbacks</h2>
+<p>You have submitted {{ feedback_count }} feedback(s).</p>
+<a href="{% url 'submit_feedback' %}" class="button">Add New Feedback</a>
+{% endblock %}

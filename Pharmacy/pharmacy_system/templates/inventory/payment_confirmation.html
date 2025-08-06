@@ -1,0 +1,11 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>Payment Confirmation</h2>
+<p>Payment successful! Your cart has been cleared.</p>
+<p>Payment Options:</p>
+<ul>
+    <li>JazzCash: 1234-5678-9012</li>
+    <li>EasyPaisa: 9876-5432-1098</li>
+</ul>
+<a href="{% url 'customer_dashboard' %}" class="button">Back to Dashboard</a>
+{% endblock %}
